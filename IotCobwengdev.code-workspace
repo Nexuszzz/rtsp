@@ -1,16 +1,10 @@
 {
 	"folders": [
 		{
-			"path": "../IotCobwengdev"
+			"path": "../webdevprojek/IotCobwengdev"
 		},
 		{
 			"path": "."
-		},
-		{
-			"path": "C:/Users/NAUFAL/Downloads/fire detect with lighter.v1i.yolov8"
-		},
-		{
-			"path": "../IOTIAN"
 		}
 	],
 	"settings": {}

@@ -5,17 +5,29 @@ Menggabungkan:
 - Direct HTTP Stream dari ESP32-CAM (stable, high FPS)
 - Gemini 2.0 Flash AI Verification (async, high accuracy)
 - MQTT Control untuk ESP32 DevKit (buzzer, LED, relay)
+- WhatsApp Photo Notifications (via Baileys)
+- 📞 TWILIO VOICE CALL ALERTS (automatic emergency calls)
 - Auto-reconnect & Production stability
 
 Features:
 ✅ Stable 25-35 FPS dengan auto-reconnect
 ✅ Gemini AI verification (90%+ accuracy)
 ✅ MQTT alert ke ESP32 DevKit (buzzer aktif)
+✅ WhatsApp notifications dengan foto deteksi
+✅ 🆕 AUTOMATIC EMERGENCY VOICE CALLS via Twilio API
 ✅ Frame skipping untuk performance
 ✅ No crash, unlimited uptime
 
+Alert Flow:
+1. Fire detected (YOLO + Gemini)
+2. Send to proxy-server → MQTT publish
+3. WhatsApp server receives MQTT message
+4. Triggers:
+   - WhatsApp message dengan foto (Baileys)
+   - Emergency voice calls ke nomor telepon (Twilio)
+
 Author: GitHub Copilot
-Date: November 2, 2025
+Date: November 4, 2025 (Updated with Twilio Voice)
 """
 
 import cv2
@@ -850,6 +862,8 @@ while reconnect_count < MAX_RECONNECT_ATTEMPTS:
                                     mqtt_alerts_sent += 1
                                 
                                 # SEND TO WHATSAPP (with cooldown) - PRIMARY METHOD
+                                # NOTE: WhatsApp helper also sends to proxy-server
+                                # which triggers MQTT → WhatsApp Server → Twilio Voice Calls
                                 if SEND_TO_WHATSAPP and WHATSAPP_HELPER_AVAILABLE:
                                     if (current_time - last_whatsapp_time) > WHATSAPP_COOLDOWN:
                                         print("\n" + "="*70)
